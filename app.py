@@ -111,6 +111,7 @@ if uploaded_file is not None:
             st.plotly_chart(fig_theme, width="stretch")
 
         # Full AI Insights Table
+        # Full AI Insights Table
         st.subheader("💡 AI Insights & Action Items")
         display_cols = [
             "product_name",
@@ -122,6 +123,14 @@ if uploaded_file is not None:
         ]
         table_df = view_df[display_cols].reset_index(drop=True)
         table_df.index = table_df.index + 1
+        table_df = table_df.rename(columns={
+            "product_name": "Product",
+            "rating": "Rating",
+            "ai_sentiment": "Sentiment",
+            "ai_theme": "Theme",
+            "ai_summary": "Summary",
+            "ai_action_item": "Action Item",
+        })
         st.dataframe(table_df, width="stretch")
 
         # Download CSV
@@ -133,5 +142,15 @@ if uploaded_file is not None:
             mime="text/csv",
         )
     else:
-        st.subheader("📋 Raw Reviews Preview")
-        st.dataframe(df, width="stretch")
+         st.subheader("Raw Reviews Preview")
+         preview_df = df.drop(columns=["review_id"], errors="ignore").reset_index(drop=True)
+         preview_df.index = preview_df.index + 1
+         preview_df = preview_df.rename(columns={
+             "review_id": "ID",
+             "product_name": "Product",
+             "rating": "Rating",
+             "review_text": "Review",
+             "source": "Source",
+             "review_date": "Date",
+         })
+         st.dataframe(preview_df, width="stretch")
